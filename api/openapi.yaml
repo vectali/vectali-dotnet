@@ -635,11 +635,13 @@ paths:
       summary: "Convert a PNG, JPG, GIF, BMP or WebP into SVG"
   /api/v1/billing:
     get:
-      description: "Read monthly API allowance (apiStarter.remaining), granted API\
-        \ credits (apiCredits.available), and subscription state. Total available\
-        \ conversions is their sum; granted credits work without a subscription. No\
-        \ purchases or changes. Account request limits depend on the active API plan\
-        \ and are shared with legacy routes and MCP; see x-vectali-plan-limits."
+      description: "Read monthly API allowance (apiStarter.remaining), free lifetime\
+        \ API trial conversions (freeApiConversions.remaining), and total non-subscription\
+        \ API credits (apiCredits.available, which combines free trial conversions\
+        \ and apiCredits.granted). Total available conversions is apiStarter.remaining\
+        \ + apiCredits.available; free trials and granted credits work without a subscription.\
+        \ No purchases or changes. Account request limits depend on the active API\
+        \ plan and are shared with legacy routes and MCP; see x-vectali-plan-limits."
       operationId: getAllowance
       responses:
         "200":
@@ -1343,10 +1345,15 @@ components:
           limit: 0
           used: 2147483647
           remaining: 2147483647
+        freeApiConversions:
+          limit: 0
+          used: 2147483647
+          remaining: 2147483647
         webCredits:
           available: 2147483647
         apiCredits:
           available: 2147483647
+          granted: 2147483647
         webPro:
           active: true
           status: status
@@ -1388,10 +1395,12 @@ components:
           type: array
         freeExports:
           $ref: "#/components/schemas/BillingSummary_freeExports"
+        freeApiConversions:
+          $ref: "#/components/schemas/BillingSummary_freeExports"
         webCredits:
           $ref: "#/components/schemas/BillingSummary_webCredits"
         apiCredits:
-          $ref: "#/components/schemas/BillingSummary_webCredits"
+          $ref: "#/components/schemas/BillingSummary_apiCredits"
         webPro:
           $ref: "#/components/schemas/BillingSummary_webPro"
         apiStarter:
@@ -1402,6 +1411,7 @@ components:
       - apiCredits
       - apiStarter
       - customerPortalAvailable
+      - freeApiConversions
       - freeExports
       - mode
       - webCredits
@@ -1455,6 +1465,22 @@ components:
         available: 2147483647
       properties:
         available:
+          maximum: 9007199254740991
+          minimum: 0
+          type: integer
+      required:
+      - available
+      type: object
+    BillingSummary_apiCredits:
+      example:
+        available: 2147483647
+        granted: 2147483647
+      properties:
+        available:
+          maximum: 9007199254740991
+          minimum: 0
+          type: integer
+        granted:
           maximum: 9007199254740991
           minimum: 0
           type: integer

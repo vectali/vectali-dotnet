@@ -40,6 +40,7 @@ namespace Vectali.Client.Client
             _services = services;
             _jsonOptions.Converters.Add(new JsonStringEnumConverter());
             _jsonOptions.Converters.Add(new BillingSummaryJsonConverter());
+            _jsonOptions.Converters.Add(new BillingSummaryApiCreditsJsonConverter());
             _jsonOptions.Converters.Add(new BillingSummaryApiStarterJsonConverter());
             _jsonOptions.Converters.Add(new BillingSummaryFreeExportsJsonConverter());
             _jsonOptions.Converters.Add(new BillingSummaryWebCreditsJsonConverter());

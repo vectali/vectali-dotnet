@@ -35,6 +35,7 @@ namespace Vectali.Client.Model
         /// </summary>
         /// <param name="mode">mode</param>
         /// <param name="freeExports">freeExports</param>
+        /// <param name="freeApiConversions">freeApiConversions</param>
         /// <param name="webCredits">webCredits</param>
         /// <param name="apiCredits">apiCredits</param>
         /// <param name="webPro">webPro</param>
@@ -42,10 +43,11 @@ namespace Vectali.Client.Model
         /// <param name="customerPortalAvailable">customerPortalAvailable</param>
         /// <param name="availablePlans">availablePlans</param>
         [JsonConstructor]
-        public BillingSummary(ModeEnum mode, BillingSummaryFreeExports freeExports, BillingSummaryWebCredits webCredits, BillingSummaryWebCredits apiCredits, BillingSummaryWebPro webPro, BillingSummaryApiStarter apiStarter, bool customerPortalAvailable, Option<List<BillingSummary.AvailablePlansEnum>?> availablePlans = default)
+        public BillingSummary(ModeEnum mode, BillingSummaryFreeExports freeExports, BillingSummaryFreeExports freeApiConversions, BillingSummaryWebCredits webCredits, BillingSummaryApiCredits apiCredits, BillingSummaryWebPro webPro, BillingSummaryApiStarter apiStarter, bool customerPortalAvailable, Option<List<BillingSummary.AvailablePlansEnum>?> availablePlans = default)
         {
             Mode = mode;
             FreeExports = freeExports;
+            FreeApiConversions = freeApiConversions;
             WebCredits = webCredits;
             ApiCredits = apiCredits;
             WebPro = webPro;
@@ -342,6 +344,12 @@ namespace Vectali.Client.Model
         public BillingSummaryFreeExports FreeExports { get; set; }
 
         /// <summary>
+        /// Gets or Sets FreeApiConversions
+        /// </summary>
+        [JsonPropertyName("freeApiConversions")]
+        public BillingSummaryFreeExports FreeApiConversions { get; set; }
+
+        /// <summary>
         /// Gets or Sets WebCredits
         /// </summary>
         [JsonPropertyName("webCredits")]
@@ -351,7 +359,7 @@ namespace Vectali.Client.Model
         /// Gets or Sets ApiCredits
         /// </summary>
         [JsonPropertyName("apiCredits")]
-        public BillingSummaryWebCredits ApiCredits { get; set; }
+        public BillingSummaryApiCredits ApiCredits { get; set; }
 
         /// <summary>
         /// Gets or Sets WebPro
@@ -400,6 +408,7 @@ namespace Vectali.Client.Model
             sb.Append("class BillingSummary {\n");
             sb.Append("  Mode: ").Append(Mode).Append("\n");
             sb.Append("  FreeExports: ").Append(FreeExports).Append("\n");
+            sb.Append("  FreeApiConversions: ").Append(FreeApiConversions).Append("\n");
             sb.Append("  WebCredits: ").Append(WebCredits).Append("\n");
             sb.Append("  ApiCredits: ").Append(ApiCredits).Append("\n");
             sb.Append("  WebPro: ").Append(WebPro).Append("\n");
@@ -456,8 +465,9 @@ namespace Vectali.Client.Model
 
             Option<BillingSummary.ModeEnum?> mode = default;
             Option<BillingSummaryFreeExports?> freeExports = default;
+            Option<BillingSummaryFreeExports?> freeApiConversions = default;
             Option<BillingSummaryWebCredits?> webCredits = default;
-            Option<BillingSummaryWebCredits?> apiCredits = default;
+            Option<BillingSummaryApiCredits?> apiCredits = default;
             Option<BillingSummaryWebPro?> webPro = default;
             Option<BillingSummaryApiStarter?> apiStarter = default;
             Option<bool?> customerPortalAvailable = default;
@@ -491,11 +501,14 @@ namespace Vectali.Client.Model
                         case "freeExports":
                             freeExports = new Option<BillingSummaryFreeExports?>(JsonSerializer.Deserialize<BillingSummaryFreeExports>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
+                        case "freeApiConversions":
+                            freeApiConversions = new Option<BillingSummaryFreeExports?>(JsonSerializer.Deserialize<BillingSummaryFreeExports>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
                         case "webCredits":
                             webCredits = new Option<BillingSummaryWebCredits?>(JsonSerializer.Deserialize<BillingSummaryWebCredits>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
                         case "apiCredits":
-                            apiCredits = new Option<BillingSummaryWebCredits?>(JsonSerializer.Deserialize<BillingSummaryWebCredits>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            apiCredits = new Option<BillingSummaryApiCredits?>(JsonSerializer.Deserialize<BillingSummaryApiCredits>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
                         case "webPro":
                             webPro = new Option<BillingSummaryWebPro?>(JsonSerializer.Deserialize<BillingSummaryWebPro>(ref utf8JsonReader, jsonSerializerOptions)!);
@@ -521,6 +534,9 @@ namespace Vectali.Client.Model
             if (!freeExports.IsSet)
                 throw new JsonException("Property is required for class BillingSummary: freeExports.");
 
+            if (!freeApiConversions.IsSet)
+                throw new JsonException("Property is required for class BillingSummary: freeApiConversions.");
+
             if (!webCredits.IsSet)
                 throw new JsonException("Property is required for class BillingSummary: webCredits.");
 
@@ -542,6 +558,9 @@ namespace Vectali.Client.Model
             if (freeExports.IsSet && freeExports.Value == null)
                 throw new JsonException("Property is not nullable for class BillingSummary: freeExports.");
 
+            if (freeApiConversions.IsSet && freeApiConversions.Value == null)
+                throw new JsonException("Property is not nullable for class BillingSummary: freeApiConversions.");
+
             if (webCredits.IsSet && webCredits.Value == null)
                 throw new JsonException("Property is not nullable for class BillingSummary: webCredits.");
 
@@ -560,7 +579,7 @@ namespace Vectali.Client.Model
             if (availablePlans.IsSet && availablePlans.Value == null)
                 throw new JsonException("Property is not nullable for class BillingSummary: availablePlans.");
 
-            return new BillingSummary(mode.Value!.Value!, freeExports.Value!, webCredits.Value!, apiCredits.Value!, webPro.Value!, apiStarter.Value!, customerPortalAvailable.Value!.Value!, availablePlans);
+            return new BillingSummary(mode.Value!.Value!, freeExports.Value!, freeApiConversions.Value!, webCredits.Value!, apiCredits.Value!, webPro.Value!, apiStarter.Value!, customerPortalAvailable.Value!.Value!, availablePlans);
         }
 
         /// <summary>
@@ -592,6 +611,8 @@ namespace Vectali.Client.Model
             writer.WriteString("mode", modeRawValue);
             writer.WritePropertyName("freeExports");
             JsonSerializer.Serialize(writer, billingSummary.FreeExports, jsonSerializerOptions);
+            writer.WritePropertyName("freeApiConversions");
+            JsonSerializer.Serialize(writer, billingSummary.FreeApiConversions, jsonSerializerOptions);
             writer.WritePropertyName("webCredits");
             JsonSerializer.Serialize(writer, billingSummary.WebCredits, jsonSerializerOptions);
             writer.WritePropertyName("apiCredits");

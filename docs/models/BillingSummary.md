@@ -6,8 +6,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Mode** | **string** |  | 
 **FreeExports** | [**BillingSummaryFreeExports**](BillingSummaryFreeExports.md) |  | 
+**FreeApiConversions** | [**BillingSummaryFreeExports**](BillingSummaryFreeExports.md) |  | 
 **WebCredits** | [**BillingSummaryWebCredits**](BillingSummaryWebCredits.md) |  | 
-**ApiCredits** | [**BillingSummaryWebCredits**](BillingSummaryWebCredits.md) |  | 
+**ApiCredits** | [**BillingSummaryApiCredits**](BillingSummaryApiCredits.md) |  | 
 **WebPro** | [**BillingSummaryWebPro**](BillingSummaryWebPro.md) |  | 
 **ApiStarter** | [**BillingSummaryApiStarter**](BillingSummaryApiStarter.md) |  | 
 **CustomerPortalAvailable** | **bool** |  | 
