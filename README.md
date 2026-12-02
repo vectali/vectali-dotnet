@@ -1,25 +1,55 @@
 # Vectali C# / .NET SDK
 
-Generated from Vectali's published OpenAPI contract. Upload PNG/JPG/GIF/BMP/WebP artwork and retrieve SVG, PDF, EPS or DXF. [API keys](https://app.vectali.com/api) · [Generated API reference](./REFERENCE.md) · [Generator and release pipeline](https://github.com/vectali/api-tooling).
+Official .NET client for converting raster artwork to clean SVG, PDF, EPS, and DXF vectors. Requires .NET 8+.
 
-This GitHub source release is version 0.3.0. Package registry publication is separate; no Maven Central, NuGet, Packagist or RubyGems listing is claimed. Go uses GitHub version tags.
+[Documentation](https://vectali.com/docs/) · [Code Examples](https://vectali.com/docs/code-examples/) · [API Keys](https://app.vectali.com/api) · [Pricing](https://vectali.com/pricing/#api) · [API Reference](./REFERENCE.md)
 
-Requires .NET 8+. Build with `dotnet build src/Vectali.Client/Vectali.Client.csproj` and add a project reference.
+## Install
+
+Build from this GitHub release (`v0.3.1`) and reference `src/Vectali.Client/Vectali.Client.csproj`:
+
+```bash
+git clone --branch v0.3.1 https://github.com/vectali/vectali-dotnet.git
+cd vectali-dotnet && dotnet build src/Vectali.Client/Vectali.Client.csproj
+```
+
+> Every Vectali account includes **3 free hosted API trial conversions** so you can test end-to-end before choosing a plan.
+
+## Quickstart
 
 ```csharp
 using Vectali.Client;
+
 using var client = new VectaliClient(Environment.GetEnvironmentVariable("VECTALI_API_KEY")!);
 var result = await client.ConvertAsync("logo.png");
-byte[] pdf = await client.DownloadAsync(result.ConversionId, "pdf");
-await File.WriteAllBytesAsync("logo.pdf", pdf);
+
+await File.WriteAllTextAsync("logo.svg", result.Svg);
+await File.WriteAllBytesAsync("logo.pdf", await client.DownloadAsync(result.ConversionId, "pdf"));
 ```
 
-ConvertAsync accepts paths, byte[] or Stream with optional filename, contentType and idempotencyKey. Borrowed streams stay open. DownloadAsync/GetVectorAsync return byte[]. Optional constructor arguments set baseUrl and timeout. VectaliException retains status, headers and the response body. For dependency injection, import Vectali.Client.Extensions and call services.AddVectali(apiKey), then resolve VectaliClient; the container disposes it.
+## Key Methods & Dependency Injection
 
-See the executable example in `verification/` and language-specific generated reference for client construction and method signatures. Tests use a local HTTP fixture and spend no real conversion credits.
+- `ConvertAsync(...)` accepts a file path, `byte[]`, or `Stream` (borrowed streams remain open) with optional `filename`, `contentType`, and `idempotencyKey`.
+- `DownloadAsync(conversionId, format)` returns in-memory `byte[]` for `"svg"`, `"pdf"`, `"eps"`, or `"dxf"`.
+- `GetAllowanceAsync()` and `HealthAsync()` inspect credits and public API status.
+- For ASP.NET Core / DI, import `Vectali.Client.Extensions` and call `services.AddVectali(apiKey)` to register a container-managed `VectaliClient`.
+- Failures throw `VectaliException` with HTTP status, response headers, and response body.
 
-Every facade exposes health, allowance, multipart conversion and in-memory vector downloads. A successful conversion spends one existing API credit. Downloads do not consume another conversion credit. Free browser exports are separate from API allowance. Limits: 10 MiB, 4,000,000 pixels and 4096 per side.
+## Limits & Billing
 
-The facade configures bearer auth, a 260-second timeout, disabled redirects and no cookies. Health is public and sends no bearer token. Keep API keys on your server. There are no automatic conversion retries. Pass a unique Idempotency-Key and reuse both it and the original image bytes after an uncertain failure. Inspect error status, X-Vectali-Request-Id and Retry-After before deciding what to do next. Downloads return in-memory bytes. The facade owns and cleans up internal upload/download files, including on failure; callers never manage temporary files.
+| Limit | Value |
+| --- | --- |
+| Input formats | PNG, JPG, GIF, BMP, WebP |
+| Output formats | SVG, PDF, EPS, DXF |
+| Max file size | 10 MiB |
+| Max resolution | 4,000,000 pixels (4096 px max per side) |
+| Billing | 3 free hosted trial conversions included; 1 credit per successful conversion, downloads are free |
 
-Generated files are updated by verified release events. Edit the generator configuration or tests in api-tooling rather than this distribution. Provenance records the contract hash, generator artifact digest, reviewed tooling revision and target configuration.
+- **Idempotent retries:** Every conversion accepts an `Idempotency-Key` (auto-generated UUID v4 if omitted). Reuse the same key and image bytes after an uncertain network error to avoid double-charging.
+- **No automatic retries:** Failed requests raise a structured error with HTTP status, `X-Vectali-Request-Id`, and `Retry-After`.
+- **Server-side only:** Keep `VECTALI_API_KEY` in server environment variables, never in browser code, prompts, or Git.
+- **Safe transport defaults:** 260-second timeout, redirects disabled, and cookies ignored.
+
+---
+
+Apache-2.0 · Source & tests in [vectali/api-tooling](https://github.com/vectali/api-tooling) (`v0.3.1`).

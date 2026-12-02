@@ -12,7 +12,7 @@
     <Description>Vectali image vectorization API client</Description>
     <Copyright>Copyright 2026 Vectali</Copyright>
     <RootNamespace>Vectali.Client</RootNamespace>
-    <Version>0.3.0</Version>
+    <Version>0.3.1</Version>
     <DocumentationFile>bin\$(Configuration)\$(TargetFramework)\Vectali.Client.xml</DocumentationFile>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
     <RepositoryUrl>https://github.com/vectali/vectali-dotnet.git</RepositoryUrl>
