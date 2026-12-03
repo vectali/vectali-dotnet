@@ -4,7 +4,7 @@
     <Nullable>enable</Nullable>
     <RootNamespace>Vectali.Client</RootNamespace>
     <PackageId>Vectali.Client</PackageId>
-    <Version>0.4.0</Version>
+    <Version>0.4.1</Version>
     <Authors>Vectali</Authors>
     <Description>Vectali API client for image vectorization and vector downloads</Description>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>

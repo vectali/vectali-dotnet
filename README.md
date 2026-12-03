@@ -15,7 +15,7 @@ Official .NET client for converting raster artwork to clean SVG, PDF, EPS, and D
 ## Install
 
 ```bash
-dotnet add package Vectali.Client --version 0.4.0
+dotnet add package Vectali.Client --version 0.4.1
 ```
 
 > Every Vectali account includes **3 free hosted API trial conversions** so you can test end-to-end before choosing a plan.
@@ -56,4 +56,4 @@ await File.WriteAllBytesAsync("logo.pdf", await client.DownloadAsync(result.Conv
 
 ---
 
-Apache-2.0 · Source & tests in [vectali/api-tooling](https://github.com/vectali/api-tooling) (`v0.4.0`).
+Apache-2.0 · Source & tests in [vectali/api-tooling](https://github.com/vectali/api-tooling) (`v0.4.1`).
