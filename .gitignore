@@ -3,8 +3,8 @@ dist/
 __pycache__/
 *.egg-info/
 .venv/
-vendor/
-.bundle/
-target/
+/vendor/
+/target/
 **/bin/
 **/obj/
+/*.gem

@@ -8,17 +8,14 @@
 
 # Vectali C# / .NET SDK
 
-Official .NET client for converting raster artwork to clean SVG, PDF, EPS, and DXF vectors. Requires .NET 8+.
+Official .NET client for converting raster artwork to clean SVG, PDF, EPS, and DXF vectors. Requires .NET 8+ and has no external runtime dependencies.
 
-[Documentation](https://vectali.com/docs/) · [Code Examples](https://vectali.com/docs/code-examples/) · [API Keys](https://app.vectali.com/api) · [Pricing](https://vectali.com/pricing/#api) · [API Reference](./REFERENCE.md)
+[Documentation](https://vectali.com/docs/) · [Code Examples](https://vectali.com/docs/code-examples/) · [API Keys](https://app.vectali.com/api) · [Pricing](https://vectali.com/pricing/#api)
 
 ## Install
 
-Build from this GitHub release (`v0.3.1`) and reference `src/Vectali.Client/Vectali.Client.csproj`:
-
 ```bash
-git clone --branch v0.3.1 https://github.com/vectali/vectali-dotnet.git
-cd vectali-dotnet && dotnet build src/Vectali.Client/Vectali.Client.csproj
+dotnet add package Vectali.Client --version 0.4.0
 ```
 
 > Every Vectali account includes **3 free hosted API trial conversions** so you can test end-to-end before choosing a plan.
@@ -35,12 +32,11 @@ await File.WriteAllTextAsync("logo.svg", result.Svg);
 await File.WriteAllBytesAsync("logo.pdf", await client.DownloadAsync(result.ConversionId, "pdf"));
 ```
 
-## Key Methods & Dependency Injection
+## Key Methods
 
 - `ConvertAsync(...)` accepts a file path, `byte[]`, or `Stream` (borrowed streams remain open) with optional `filename`, `contentType`, and `idempotencyKey`.
 - `DownloadAsync(conversionId, format)` returns in-memory `byte[]` for `"svg"`, `"pdf"`, `"eps"`, or `"dxf"`.
 - `GetAllowanceAsync()` and `HealthAsync()` inspect credits and public API status.
-- For ASP.NET Core / DI, import `Vectali.Client.Extensions` and call `services.AddVectali(apiKey)` to register a container-managed `VectaliClient`.
 - Failures throw `VectaliException` with HTTP status, response headers, and response body.
 
 ## Limits & Billing
@@ -60,4 +56,4 @@ await File.WriteAllBytesAsync("logo.pdf", await client.DownloadAsync(result.Conv
 
 ---
 
-Apache-2.0 · Source & tests in [vectali/api-tooling](https://github.com/vectali/api-tooling) (`v0.3.1`).
+Apache-2.0 · Source & tests in [vectali/api-tooling](https://github.com/vectali/api-tooling) (`v0.4.0`).

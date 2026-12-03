@@ -1,38 +1,20 @@
 <Project Sdk="Microsoft.NET.Sdk">
-
   <PropertyGroup>
-    <GenerateAssemblyInfo>true</GenerateAssemblyInfo> <!-- setting GenerateAssemblyInfo to false causes this bug https://github.com/dotnet/project-system/issues/3934 -->
     <TargetFramework>net8.0</TargetFramework>
-    <AssemblyName>Vectali.Client</AssemblyName>
-    <PackageId>Vectali.Client</PackageId>
-    <OutputType>Library</OutputType>
-    <Authors>Vectali</Authors>
-    <Company>Vectali</Company>
-    <AssemblyTitle>Vectali API client</AssemblyTitle>
-    <Description>Vectali image vectorization API client</Description>
-    <Copyright>Copyright 2026 Vectali</Copyright>
-    <RootNamespace>Vectali.Client</RootNamespace>
-    <Version>0.3.1</Version>
-    <DocumentationFile>bin\$(Configuration)\$(TargetFramework)\Vectali.Client.xml</DocumentationFile>
-    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
-    <RepositoryUrl>https://github.com/vectali/vectali-dotnet.git</RepositoryUrl>
-    <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageProjectUrl>https://vectali.com</PackageProjectUrl>
-    <RepositoryType>git</RepositoryType>
-    <PackageReleaseNotes>Minor update</PackageReleaseNotes>
     <Nullable>enable</Nullable>
-    <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
+    <RootNamespace>Vectali.Client</RootNamespace>
+    <PackageId>Vectali.Client</PackageId>
+    <Version>0.4.0</Version>
+    <Authors>Vectali</Authors>
+    <Description>Vectali API client for image vectorization and vector downloads</Description>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageProjectUrl>https://vectali.com</PackageProjectUrl>
+    <PackageTags>vectali;vectorization;raster-to-vector;svg</PackageTags>
+    <RepositoryUrl>https://github.com/vectali/vectali-dotnet</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
-
   <ItemGroup>
-    <PackageReference Include="Microsoft.Extensions.Http" Condition="'$(TargetFramework)' == 'net8.0'" Version="8.0.1" />
-    <PackageReference Include="Microsoft.Extensions.Hosting" Condition="'$(TargetFramework)' == 'net8.0'" Version="8.0.1" />
-    <PackageReference Include="Microsoft.Extensions.Http.Polly" Condition="'$(TargetFramework)' == 'net8.0'" Version="8.0.20" />
-    <PackageReference Include="Microsoft.Net.Http.Headers" Condition="'$(TargetFramework)' == 'net8.0'" Version="8.0.17" />
+    <None Include="../../README.md;../../NOTICE;../../provenance.json" Pack="true" PackagePath="/" />
   </ItemGroup>
-
-  <ItemGroup>
-    <None Include="../../README.md" Pack="true" PackagePath="/" />
-  </ItemGroup>
-
 </Project>
