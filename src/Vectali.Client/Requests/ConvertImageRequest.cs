@@ -13,7 +13,7 @@ public sealed class ConvertImageRequest
     public required ConvertImageRequestBody Body { get; init; }
 
     /// <summary>
-    /// Recommended: reuse the same key with identical image bytes when retrying. Different bytes with a completed key return 409 idempotency_conflict. Omission creates a fresh key per call.
+    /// Recommended: reuse the same key with identical image bytes and cleanup options when retrying a stored conversion. Different bytes or cleanup options with a completed key return 409 idempotency_conflict. Omission creates a fresh key per call.
     /// </summary>
     public string? IdempotencyKey { get; init; }
 }

@@ -9,5 +9,19 @@ namespace Vectali.Client;
 
 public sealed class ConvertImageRequestBody
 {
+    public ConvertImageRequestBodyEnhance? Enhance { get; init; }
+
+    public ConvertImageRequestBodyGeometricSnap? GeometricSnap { get; init; }
+
+    public ConvertImageRequestBodyGeometrySnap? GeometrySnap { get; init; }
+
     public required FileUpload Image { get; init; }
+
+    public string? Palette { get; init; }
+
+    public ConvertImageRequestBodyRemoveBackground? RemoveBackground { get; init; }
+
+    public ConvertImageRequestBodyRemoveCheckerboard? RemoveCheckerboard { get; init; }
+
+    public ConvertImageRequestBodyStore? Store { get; init; }
 }

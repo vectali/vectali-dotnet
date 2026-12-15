@@ -14,8 +14,26 @@ public sealed record Conversion
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public ConversionAllowanceUsedThisCall? AllowanceUsedThisCall { get; init; }
 
+    /// <summary>
+    /// Background processing path. neural_foreground means the photo background was removed. needs_neural means the background was kept. Transparent images retain their alpha.
+    /// </summary>
+    [JsonPropertyName("background_path")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ConversionBackgroundPath? BackgroundPath { get; init; }
+
+    [JsonPropertyName("checkerboard_detected")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? CheckerboardDetected { get; init; }
+
     [JsonPropertyName("conversion_id")]
     public required Guid ConversionId { get; init; }
+
+    /// <summary>
+    /// Pre-trace restoration path. clean2x means the input was restored and upscaled 2x by Vectali-Clean2x before tracing.
+    /// </summary>
+    [JsonPropertyName("enhance_path")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ConversionEnhancePath? EnhancePath { get; init; }
 
     [JsonPropertyName("format")]
     public required ConversionFormat Format { get; init; }
@@ -35,6 +53,13 @@ public sealed record Conversion
     [JsonPropertyName("reused_result")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? ReusedResult { get; init; }
+
+    /// <summary>
+    /// Present only for a stateless conversion. The conversion ID cannot retrieve artwork.
+    /// </summary>
+    [JsonPropertyName("stored")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ConversionStored? Stored { get; init; }
 
     [JsonPropertyName("svg")]
     public required string Svg { get; init; }

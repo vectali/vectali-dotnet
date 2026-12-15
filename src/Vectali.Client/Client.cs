@@ -20,7 +20,7 @@ public sealed class Client : IDisposable
     }
 
     /// <summary>
-    /// Use for user-requested vectorization. Maximum 10 MiB and 4000000 pixels (4096 per side). Requires remaining monthly API allowance or granted API credits. One successful request consumes one conversion. Reuse the same Idempotency-Key and image when retrying. Processing can take up to 240 seconds. Plan-based limits are shared across API keys, browser sessions, legacy routes and MCP. Starter permits 60 requests/minute, 6 conversion/export attempts/minute and one concurrent engine job; larger plans permit 120–300 requests/minute, 12–60 engine attempts/minute and two concurrent engine jobs. See x-vectali-plan-limits and https://vectali.com/docs/api-lifecycle/#rate-limits. PDF/EPS/DXF exports share the engine budget; saved SVG downloads do not. Attempts, including invalid requests and completed retries, count toward the minute budget. RateLimit-Limit, RateLimit-Remaining, RateLimit-Reset and RateLimit-Scope identify the applicable window; Retry-After accompanies 429. Concurrency limits return concurrency_limited and X-Concurrency-Limit. Photos and tiny details may need manual cleanup.
+    /// Use for user-requested vectorization. Uploads up to 10 MiB. The hosted API and remote MCP accept 36 MP and 8,192 px per side. Larger accepted inputs are automatically resized to the browser preview limits of 4 MP and 4,096 px per side before tracing. One successful new trace uses one hosted conversion. Active monthly allowances are used first, then lifetime trials, then grants. Storage defaults to true. Send store=false for a one-time SVG response with stored: false. Billing and operational metadata remain. Saved downloads and completed replay require storage. Retrying a completed stateless request returns 409 result_unavailable. Reuse the same Idempotency-Key, image and background options when retrying. The optional remove_background field defaults to preserve. The background_path result also appears in the X-Vectali-Background-Path response header. Flat logos typically complete in under 1 second and dense illustrations in 7 to 15 seconds (API timeout 240 seconds, SDK timeout 260 seconds). Image size, complexity, hardware, network and queue time affect latency. Plan-based limits are shared across API keys, browser sessions, legacy routes and MCP. Starter permits 60 requests/minute, 6 conversion/export attempts/minute and one concurrent engine job; larger plans permit 120–300 requests/minute, 12–60 engine attempts/minute and two concurrent engine jobs. See x-vectali-plan-limits and https://vectali.com/docs/api-lifecycle/#rate-limits. PDF/EPS/DXF exports share the engine budget; saved SVG downloads do not. Attempts, including invalid requests and completed retries, count toward the minute budget. RateLimit-Limit, RateLimit-Remaining, RateLimit-Reset and RateLimit-Scope identify the applicable window; Retry-After accompanies 429. Concurrency limits return concurrency_limited and X-Concurrency-Limit. For clean typography and thin strokes, use high-contrast source artwork and compare the export at its intended scale.
     /// </summary>
     public async Task<Conversion> ConvertImageAsync(ConvertImageRequest request, CancellationToken cancellationToken = default)
     {
@@ -29,7 +29,35 @@ public sealed class Client : IDisposable
         using var message = _transport.Request("POST", "/api/v1/vectorize", query);
         var multipart = new MultipartFormDataContent();
         message.Content = multipart;
+        if (request.Body.Enhance is { } part0)
+        {
+            Wire.AddPart(multipart, "enhance", part0);
+        }
+        if (request.Body.GeometricSnap is { } part1)
+        {
+            Wire.AddPart(multipart, "geometric_snap", part1);
+        }
+        if (request.Body.GeometrySnap is { } part2)
+        {
+            Wire.AddPart(multipart, "geometry_snap", part2);
+        }
         Wire.AddPart(multipart, "image", request.Body.Image);
+        if (request.Body.Palette is { } part4)
+        {
+            Wire.AddPart(multipart, "palette", part4);
+        }
+        if (request.Body.RemoveBackground is { } part5)
+        {
+            Wire.AddPart(multipart, "remove_background", part5);
+        }
+        if (request.Body.RemoveCheckerboard is { } part6)
+        {
+            Wire.AddPart(multipart, "remove_checkerboard", part6);
+        }
+        if (request.Body.Store is { } part7)
+        {
+            Wire.AddPart(multipart, "store", part7);
+        }
         Wire.SetHeader(message, "Accept", "application/json");
         _transport.ApplyHeaders(message);
         if (request.IdempotencyKey is { } value0)
@@ -50,7 +78,7 @@ public sealed class Client : IDisposable
     }
 
     /// <summary>
-    /// Read monthly API allowance (apiStarter.remaining), free lifetime API trial conversions (freeApiConversions.remaining), and total non-subscription API credits (apiCredits.available, which combines free trial conversions and apiCredits.granted). Total available conversions is apiStarter.remaining + apiCredits.available; free trials and granted credits work without a subscription. No purchases or changes. Account request limits depend on the active API plan and are shared with legacy routes and MCP; see x-vectali-plan-limits.
+    /// Read monthly Web Pro allowance (webPro.apiConversions.remaining), monthly API plan allowance (apiStarter.remaining), free lifetime API trial conversions (freeApiConversions.remaining), and total non-subscription API credits (apiCredits.available, which combines free trial conversions and apiCredits.granted). Total available conversions is webPro.apiConversions.remaining + apiStarter.remaining + apiCredits.available; free trials and granted credits work without a subscription. No purchases or changes. Account request limits depend on the active API plan and are shared with legacy routes and MCP; see x-vectali-plan-limits.
     /// </summary>
     public async Task<BillingSummary> GetAllowanceAsync(GetAllowanceRequest? request = null, CancellationToken cancellationToken = default)
     {

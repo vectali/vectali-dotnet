@@ -13,6 +13,10 @@ public sealed record BillingSummaryWebPro
     [JsonPropertyName("active")]
     public required bool Active { get; init; }
 
+    [JsonPropertyName("apiConversions")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public BillingSummaryWebProApiConversions? ApiConversions { get; init; }
+
     [JsonPropertyName("cancelAtPeriodEnd")]
     public required bool CancelAtPeriodEnd { get; init; }
 
